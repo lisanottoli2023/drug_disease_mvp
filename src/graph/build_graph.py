@@ -38,9 +38,9 @@ def build_hetionet_graph(
     edges_path : str or Path
         Path to edges JSON file
     allowed_node_kinds : set, optional
-        Filter to specific node kinds (e.g., {'Compound', 'Disease', 'Gene'})
-    output_path : str or Path, optional
-        Path to save the graph pickle file
+        Filter to specific node kinds if provided
+    output_path : Path, optional
+        Path to save the graph  as a pickle file
         
     Returns
     -------
