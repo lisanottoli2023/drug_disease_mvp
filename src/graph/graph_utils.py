@@ -214,12 +214,10 @@ def load_graph_pickle(input_path):
     """
     input_path = Path(input_path)
     
-    # Check if file exists
     if not input_path.exists():
         logger.error(f"Graph pickle file not found: {input_path}")
         raise FileNotFoundError(f"Graph pickle file not found: {input_path}")
     
-    # Log file size
     file_size = os.path.getsize(input_path)
     file_size_mb = file_size / (1024 * 1024)
     logger.info(f"Loading graph from pickle file at {input_path} ({file_size_mb:.2f} MB)")
@@ -228,7 +226,6 @@ def load_graph_pickle(input_path):
         with open(input_path, 'rb') as f:
             data_loaded = pickle.load(f)
         
-        # Validate loaded data structure
         if 'graph' not in data_loaded or 'id_mapping' not in data_loaded:
             raise ValueError("Invalid pickle file format: missing 'graph' or 'id_mapping'")
         
